@@ -231,7 +231,6 @@
     .card-footer .btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 0.8rem; }
     .card-footer .btn-icon { flex: 0 0 auto; padding: 7px 11px; }
 
-    /* Panel & Tables */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -279,7 +278,6 @@
     .bar-track { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 5px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
 
-    /* Brand Comparison Grid */
     .brand-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -295,7 +293,6 @@
     .brand-stat-row { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
     .brand-stat-row span { color: var(--muted); }
 
-    /* Recommender */
     .rec-form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -309,7 +306,6 @@
     .rec-form select { width: 100%; }
     .rec-reason { font-size: 0.78rem; color: var(--accent); background: rgba(56, 189, 248, 0.1); padding: 6px 10px; border-radius: 8px; }
 
-    /* Floating Compare Dock */
     .compare-dock {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: rgba(19, 24, 34, 0.95); backdrop-filter: blur(12px);
@@ -319,7 +315,6 @@
     }
     .hidden { display: none !important; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; z-index: 60;
@@ -375,7 +370,6 @@
     <button class="btn" data-tab="recommendView">🎯 智慧車款推薦</button>
   </div>
 
-  <!-- 1. 全球汽車圖鑑 -->
   <section id="gridView">
     <div class="toolbar">
       <div class="filter-row" id="countryChips"></div>
@@ -408,7 +402,6 @@
     <div class="car-grid" id="carGrid"></div>
   </section>
 
-  <!-- 2. 多車 PK -->
   <section id="compareView" class="hidden">
     <div class="panel">
       <div class="compare-selectors" id="compareSelectors"></div>
@@ -425,7 +418,6 @@
     </div>
   </section>
 
-  <!-- 3. 全球性能排行榜 -->
   <section id="tableView" class="hidden">
     <div class="table-wrap">
       <table class="full-table" id="fullTable">
@@ -449,7 +441,6 @@
     </div>
   </section>
 
-  <!-- 4. 各品牌平均性能比較 -->
   <section id="brandView" class="hidden">
     <div class="panel">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
@@ -468,13 +459,11 @@
     </div>
   </section>
 
-  <!-- 5. 我的收藏車庫 -->
   <section id="garageView" class="hidden">
     <div class="panel" style="margin-bottom:18px;" id="garageSummary"></div>
     <div class="car-grid" id="garageGrid"></div>
   </section>
 
-  <!-- 6. 車款推薦系統 -->
   <section id="recommendView" class="hidden">
     <div class="panel">
       <h2 style="font-size:1.05rem; margin-bottom:6px;">🎯 個人化性能車款推薦</h2>
@@ -537,7 +526,6 @@
 <script>
   const VERIFIED_BASE_DATE = "2026-12-08";
 
-  // 現有 16 台德系基準資料（嚴格對齊 27 欄位，未提供欄位標示「未確認」）
   const BASE_16_CARS = [
     { id: "01", brand: "Audi", model: "TT RS Coupé iconic edition", country: "德國", year: 2023, generation: "8S", trim: "iconic edition", bodyType: "雙門跑車", engineCode: "未確認", displacement: "2.5L", cylinders: "5缸", horsepower: 400, torque: 480, zeroTo100: 3.7, zeroTo200: "未確認", topSpeed: 280, curbWeight: 1450, transmission: "7速 S tronic", drivetrain: "AWD (quattro 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "25週年限量100台紀念版，經典五缸聲浪。" },
     { id: "02", brand: "Audi", model: "R8 Coupé V10 GT RWD", country: "德國", year: 2023, generation: "4S", trim: "V10 GT RWD", bodyType: "中置超跑", engineCode: "未確認", displacement: "5.2L", cylinders: "10缸 (V10)", horsepower: 620, torque: 565, zeroTo100: 3.4, zeroTo200: "未確認", topSpeed: 320, curbWeight: 1570, transmission: "7速 S tronic", drivetrain: "RWD (後輪驅動)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "全球限量333台，R8 V10 純粹後驅最終告別作。" },
@@ -612,7 +600,6 @@
     });
   }
 
-  // 車款專屬預設 SVG（確保不同車款絕不共用錯誤圖片）
   function getBrandColor(brand) {
     const palette = {
       "Audi": "#ef4444", "Porsche": "#f59e0b", "Mercedes-AMG": "#10b981", "BMW": "#3b82f6",
@@ -684,23 +671,31 @@
     imgEl.src = candidates[0];
   }
 
-  // 載入資料：BASE_16_CARS + data/cars-84.json（若存在）
+  // 自動讀取 BASE_16_CARS + data/cars-84.json 或 data/batch1.json ~ data/batch6.json
   async function initData() {
     let combined = [...BASE_16_CARS];
-    try {
-      const res = await fetch("data/cars-84.json", { cache: "no-store" });
-      if (res.ok) {
-        const extra = await res.json();
-        if (Array.isArray(extra)) combined = [...combined, ...extra];
-      }
-    } catch (_) {
-      // 尚未建立 data/cars-84.json 時自動優雅降級為現有資料
+    const files = [
+      "data/cars-84.json",
+      "data/batch1.json",
+      "data/batch2.json",
+      "data/batch3.json",
+      "data/batch4.json",
+      "data/batch5.json",
+      "data/batch6.json"
+    ];
+    for (const file of files) {
+      try {
+        const res = await fetch(file, { cache: "no-store" });
+        if (res.ok) {
+          const extra = await res.json();
+          if (Array.isArray(extra)) combined = [...combined, ...extra];
+        }
+      } catch (_) {}
     }
     loadDataset(combined);
   }
 
   function loadDataset(list) {
-    // 依 ID 去重並排序
     const map = new Map();
     list.forEach(item => {
       if (item && item.id) map.set(String(item.id).padStart(2, "0"), item);
@@ -712,7 +707,6 @@
     renderAll();
   }
 
-  // 本機圖片 & JSON 匯入
   document.getElementById("imgUploadInput").addEventListener("change", (e) => {
     const files = Array.from(e.target.files || []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     files.forEach((file, index) => {
@@ -730,7 +724,7 @@
     try {
       const parsed = JSON.parse(await file.text());
       if (Array.isArray(parsed)) {
-        loadDataset([...BASE_16_CARS, ...parsed]);
+        loadDataset([...CARS, ...parsed]);
         alert(`成功匯入 ${parsed.length} 筆車款資料，目前總計 ${CARS.length} 台！`);
       } else {
         alert("JSON 格式錯誤：根層級必須為車款陣列 [...]");
@@ -740,7 +734,6 @@
     }
   });
 
-  // 動態建立分類選項
   function buildDynamicFilters() {
     const countries = ["ALL", ...new Set(CARS.map(c => c.country))];
     const fuels = ["ALL", "汽油", "油電", "插電式油電", "純電"];
