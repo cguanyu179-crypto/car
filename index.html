@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>德系 16 強性能車比較系統 | Auto Performance Arena</title>
+  <title>全球百大性能車圖鑑與比較系統 | Global Auto Performance Arena</title>
   <style>
     :root {
       --bg: #0b0e14;
@@ -13,11 +13,9 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --audi: #ef4444;
-      --porsche: #f59e0b;
-      --amg: #10b981;
-      --bmw: #3b82f6;
       --win: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,17 +27,16 @@
       min-height: 100vh;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(11, 14, 20, 0.85);
+      background: rgba(11, 14, 20, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
-      max-width: 1360px;
+      max-width: 1400px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -48,38 +45,23 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand-title { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px; height: 40px; border-radius: 10px;
       background: linear-gradient(135deg, #ef4444, #3b82f6);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.5px;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
     }
     .brand-title h1 { font-size: 1.15rem; font-weight: 700; }
     .brand-title p { font-size: 0.78rem; color: var(--muted); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: 0.2s ease;
       display: inline-flex;
@@ -88,30 +70,18 @@
       font-weight: 500;
     }
     .btn:hover { border-color: var(--accent); background: #232c3d; }
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      border-color: transparent;
-    }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; }
     .btn-primary:hover { filter: brightness(1.1); }
-    .btn-active {
-      background: var(--accent);
-      color: #0b0e14;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
+    .btn-active { background: var(--accent); color: #0b0e14; border-color: var(--accent); font-weight: 700; }
+    .btn-fav-active { background: rgba(244, 63, 94, 0.18); border-color: #f43f5e; color: #fda4af; }
 
-    main {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
+    main { max-width: 1400px; margin: 0 auto; padding: 22px 20px 80px; }
 
-    /* Highlight KPI cards */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .kpi-card {
       background: var(--surface);
@@ -119,11 +89,10 @@
       border-radius: 12px;
       padding: 14px 16px;
     }
-    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
     .kpi-value { font-size: 1.35rem; font-weight: 800; margin: 4px 0; color: var(--accent); }
-    .kpi-car { font-size: 0.85rem; color: #e2e8f0; font-weight: 600; }
+    .kpi-car { font-size: 0.84rem; color: #e2e8f0; font-weight: 600; }
 
-    /* View Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -133,20 +102,17 @@
       flex-wrap: wrap;
     }
 
-    /* Filters */
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 12px;
-      align-items: center;
-      justify-content: space-between;
     }
-    .filter-group {
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -156,30 +122,40 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--muted);
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       transition: 0.18s;
     }
-    .chip:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+    .chip:hover { color: var(--text); border-color: rgba(255,255,255,0.28); }
     .chip.active { background: var(--text); color: #0b0e14; font-weight: 700; border-color: var(--text); }
 
     input[type="text"], select {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       outline: none;
     }
     input[type="text"]:focus, select:focus { border-color: var(--accent); }
 
-    /* Cards Grid */
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .car-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
       gap: 18px;
     }
     .car-card {
@@ -207,41 +183,37 @@
       display: block;
     }
     .badge-id {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(11, 14, 20, 0.82);
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(11, 14, 20, 0.84);
       backdrop-filter: blur(4px);
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      padding: 3px 9px; border-radius: 6px;
+      font-size: 0.76rem; font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .badge-country {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(11, 14, 20, 0.82);
+      padding: 2px 8px; border-radius: 6px;
+      font-size: 0.72rem; color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .badge-fuel {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 2px 8px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 600;
       border: 1px solid var(--border);
     }
     .badge-brand {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #fff;
+      position: absolute; top: 10px; right: 10px;
+      padding: 3px 9px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 700; color: #fff;
+      background: #334155;
     }
-    .brand-Audi { background: var(--audi); }
-    .brand-Porsche { background: #d97706; }
-    .brand-AMG { background: #059669; }
-    .brand-BMW { background: #2563eb; }
 
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-    .car-title { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
-    .car-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .car-title { font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+    .car-sub { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
 
     .specs-mini {
       display: grid;
@@ -253,18 +225,14 @@
     }
     .spec-item { text-align: center; }
     .spec-item span { display: block; font-size: 0.7rem; color: var(--muted); }
-    .spec-item strong { font-size: 0.92rem; color: var(--text); }
+    .spec-item strong { font-size: 0.9rem; color: var(--text); }
 
-    .card-footer {
-      margin-top: auto;
-      display: flex;
-      gap: 8px;
-      padding-top: 4px;
-    }
-    .card-footer .btn { flex: 1; justify-content: center; }
+    .card-footer { margin-top: auto; display: flex; gap: 6px; padding-top: 4px; }
+    .card-footer .btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 0.8rem; }
+    .card-footer .btn-icon { flex: 0 0 auto; padding: 7px 11px; }
 
-    /* Compare Section */
-    .compare-panel {
+    /* Panel & Tables */
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -272,171 +240,106 @@
     }
     .compare-selectors {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
-    .selector-box label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    .selector-box label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
     .selector-box select { width: 100%; }
 
     .compare-layout {
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 24px;
+      grid-template-columns: 350px 1fr;
+      gap: 22px;
       align-items: start;
     }
-    @media (max-width: 960px) {
-      .compare-layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 980px) { .compare-layout { grid-template-columns: 1fr; } }
 
-    .radar-wrap {
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-    }
-    .radar-legend {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 10px;
-      font-size: 0.8rem;
-    }
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-right: 5px;
-    }
+    .radar-wrap { background: var(--surface-2); border-radius: 12px; padding: 16px; text-align: center; }
+    .radar-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; font-size: 0.78rem; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
 
-    .compare-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
+    .compare-table, .full-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    .compare-table th, .compare-table td, .full-table th, .full-table td {
+      padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left;
     }
-    .compare-table th, .compare-table td {
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    .compare-table th { color: var(--muted); font-weight: 600; font-size: 0.82rem; }
+    .compare-table th, .full-table th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    .full-table th { background: var(--surface-2); cursor: pointer; user-select: none; white-space: nowrap; }
+    .full-table th:hover { color: var(--text); }
+    .full-table tr:hover td { background: rgba(255,255,255,0.025); }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+    .full-table { min-width: 1040px; }
+
     .win-cell { color: var(--win); font-weight: 700; }
     .win-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      background: rgba(34, 197, 94, 0.16);
-      color: var(--win);
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-left: 6px;
+      display: inline-block; font-size: 0.68rem;
+      background: rgba(34, 197, 94, 0.16); color: var(--win);
+      padding: 1px 6px; border-radius: 4px; margin-left: 5px;
     }
-
-    .bar-track {
-      width: 100%;
-      height: 6px;
-      background: rgba(255,255,255,0.08);
-      border-radius: 999px;
-      margin-top: 5px;
-      overflow: hidden;
-    }
+    .bar-track { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 5px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; }
 
-    /* Full Table View */
-    .table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow-x: auto;
+    /* Brand Comparison Grid */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
     }
-    .full-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 920px;
-      font-size: 0.88rem;
-    }
-    .full-table th, .full-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    .full-table th {
+    .brand-stat-card {
       background: var(--surface-2);
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
     }
-    .full-table th:hover { color: var(--text); }
-    .full-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .brand-stat-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand-stat-row { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+    .brand-stat-row span { color: var(--muted); }
+
+    /* Recommender */
+    .rec-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+      background: var(--surface-2);
+      padding: 16px;
+      border-radius: 12px;
+    }
+    .rec-form label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .rec-form select { width: 100%; }
+    .rec-reason { font-size: 0.78rem; color: var(--accent); background: rgba(56, 189, 248, 0.1); padding: 6px 10px; border-radius: 8px; }
 
     /* Floating Compare Dock */
     .compare-dock {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(19, 24, 34, 0.95);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      z-index: 50;
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: rgba(19, 24, 34, 0.95); backdrop-filter: blur(12px);
+      border: 1px solid var(--accent); border-radius: 999px;
+      padding: 10px 18px; display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); z-index: 50;
     }
     .hidden { display: none !important; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px); display: grid; place-items: center; padding: 18px; z-index: 60;
     }
     .modal-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      max-width: 720px;
-      width: 100%;
-      overflow: hidden;
-      max-height: 90vh;
-      overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      max-width: 820px; width: 100%; max-height: 90vh; overflow-y: auto;
     }
     .modal-header {
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); z-index: 2;
     }
     .modal-body { padding: 18px; }
     .modal-specs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 14px;
     }
-    .modal-spec-box {
-      background: var(--surface-2);
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-    .modal-spec-box span { display: block; font-size: 0.75rem; color: var(--muted); }
-    .modal-spec-box strong { font-size: 0.98rem; }
+    .modal-spec-box { background: var(--surface-2); padding: 10px 12px; border-radius: 10px; }
+    .modal-spec-box span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .modal-spec-box strong { font-size: 0.92rem; word-break: break-word; }
+    .unconfirmed { color: var(--muted); font-style: italic; font-weight: 400; }
   </style>
 </head>
 <body>
@@ -444,16 +347,16 @@
 <header>
   <div class="nav-wrap">
     <div class="brand-title">
-      <div class="brand-logo">GT</div>
+      <div class="brand-logo">100</div>
       <div>
-        <h1>德系 16 強汽車性能比較平台</h1>
-        <p>圖片 01–16｜Audi Sport・Porsche・Mercedes-AMG・BMW M</p>
+        <h1>全球性能車圖鑑與規格比較平台</h1>
+        <p id="headerSubtitle">載入中...</p>
       </div>
     </div>
     <div class="nav-actions">
-      <label class="btn btn-primary" for="imgUploadInput" title="可一次選取本機的 01~16 圖片檔">
-        📁 載入圖片 (01~16)
-      </label>
+      <label class="btn" for="jsonUploadInput" title="匯入已查證的汽車資料 JSON 擴充包">📦 匯入擴充 JSON</label>
+      <input id="jsonUploadInput" type="file" accept=".json,application/json" class="hidden" />
+      <label class="btn btn-primary" for="imgUploadInput" title="選取本機圖片檔 (01~16)">📁 載入圖片 (01~16)</label>
       <input id="imgUploadInput" type="file" accept="image/*" multiple class="hidden" />
       <button class="btn" id="resetCompareBtn">清除比較</button>
     </div>
@@ -461,49 +364,53 @@
 </header>
 
 <main>
-  <!-- 4 大性能紀錄 -->
   <section class="kpi-grid" id="kpiGrid"></section>
 
-  <!-- 檢視切換頁籤 -->
-  <div class="tabs">
-    <button class="btn btn-active" data-tab="gridView">🚗 車款圖鑑與篩選</button>
-    <button class="btn" data-tab="compareView">⚡ 多車 PK 比較 (雷達圖)</button>
-    <button class="btn" data-tab="tableView">📊 16 車完整性能排行榜</button>
+  <div class="tabs" id="mainTabs">
+    <button class="btn btn-active" data-tab="gridView">🚗 全球汽車圖鑑</button>
+    <button class="btn" data-tab="compareView">⚡ 多車 PK (最多4台)</button>
+    <button class="btn" data-tab="tableView">📊 全球性能排行榜</button>
+    <button class="btn" data-tab="brandView">🏭 各品牌平均性能比較</button>
+    <button class="btn" data-tab="garageView">❤️ 我的收藏車庫 (<span id="favCountBadge">0</span>)</button>
+    <button class="btn" data-tab="recommendView">🎯 智慧車款推薦</button>
   </div>
 
-  <!-- 檢視 1：車款卡片圖鑑 -->
+  <!-- 1. 全球汽車圖鑑 -->
   <section id="gridView">
     <div class="toolbar">
-      <div class="filter-group" id="brandChips">
-        <button class="chip active" data-brand="ALL">全部 (16)</button>
-        <button class="chip" data-brand="Audi">Audi Sport (4)</button>
-        <button class="chip" data-brand="Porsche">Porsche (4)</button>
-        <button class="chip" data-brand="AMG">Mercedes-AMG (4)</button>
-        <button class="chip" data-brand="BMW">BMW M (4)</button>
-      </div>
-      <div class="filter-group">
-        <input type="text" id="searchInput" placeholder="搜尋車型或引擎..." />
+      <div class="filter-row" id="countryChips"></div>
+      <div class="filter-row" id="fuelChips"></div>
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="搜尋車款、品牌、世代、引擎型號..." style="min-width: 240px; flex: 1;" />
+        <select id="brandFilter"><option value="ALL">全部品牌</option></select>
+        <select id="bodyFilter"><option value="ALL">全部車輛類型</option></select>
         <select id="driveFilter">
-          <option value="ALL">全部驅動</option>
-          <option value="AWD">AWD 四輪驅動</option>
-          <option value="RWD">RWD 後輪驅動</option>
+          <option value="ALL">全部驅動方式</option>
+          <option value="AWD">四輪驅動 (AWD / 4WD)</option>
+          <option value="RWD">後輪驅動 (RWD)</option>
+          <option value="FWD">前輪驅動 (FWD)</option>
         </select>
         <select id="sortSelect">
-          <option value="id">排序：圖片編號 (01→16)</option>
+          <option value="id">排序：編號 (01→100)</option>
           <option value="power">排序：最大馬力 (高→低)</option>
           <option value="torque">排序：最大扭力 (高→低)</option>
           <option value="accel">排序：0-100 加速 (快→慢)</option>
-          <option value="topSpeed">排序：極速 (高→低)</option>
+          <option value="topSpeed">排序：最高時速 (高→低)</option>
+          <option value="weight">排序：車重 (輕→重)</option>
           <option value="pwrWeight">排序：馬力重量比 (高→低)</option>
         </select>
       </div>
     </div>
+    <div class="result-bar">
+      <span id="resultCountText">顯示 0 台車款</span>
+      <button class="btn" id="clearFiltersBtn" style="padding:4px 10px; font-size:0.78rem;">重設所有篩選</button>
+    </div>
     <div class="car-grid" id="carGrid"></div>
   </section>
 
-  <!-- 檢視 2：多車 PK 比較 -->
+  <!-- 2. 多車 PK -->
   <section id="compareView" class="hidden">
-    <div class="compare-panel">
+    <div class="panel">
       <div class="compare-selectors" id="compareSelectors"></div>
       <div class="compare-layout">
         <div class="radar-wrap">
@@ -518,38 +425,105 @@
     </div>
   </section>
 
-  <!-- 檢視 3：16 車排行榜總表 -->
+  <!-- 3. 全球性能排行榜 -->
   <section id="tableView" class="hidden">
     <div class="table-wrap">
       <table class="full-table" id="fullTable">
         <thead>
           <tr>
-            <th data-sort="id">編號 ↕</th>
-            <th data-sort="brand">廠牌 ↕</th>
-            <th>車型</th>
-            <th>引擎形式</th>
-            <th data-sort="power">馬力 (PS) ↕</th>
+            <th data-sort="id">ID ↕</th>
+            <th data-sort="country">國家 ↕</th>
+            <th data-sort="brand">品牌 ↕</th>
+            <th>車款名稱</th>
+            <th data-sort="fuelType">動力 ↕</th>
+            <th data-sort="horsepower">馬力 (PS) ↕</th>
             <th data-sort="torque">扭力 (Nm) ↕</th>
-            <th data-sort="accel">0-100 km/h ↕</th>
+            <th data-sort="zeroTo100">0-100 (s) ↕</th>
             <th data-sort="topSpeed">極速 (km/h) ↕</th>
-            <th data-sort="weight">車重 (kg) ↕</th>
-            <th data-sort="pwrWeight">馬力重量比 ↕</th>
-            <th>驅動</th>
+            <th data-sort="curbWeight">車重 (kg) ↕</th>
+            <th data-sort="pwrWeight">馬重比 ↕</th>
           </tr>
         </thead>
         <tbody id="fullTableBody"></tbody>
       </table>
     </div>
   </section>
+
+  <!-- 4. 各品牌平均性能比較 -->
+  <section id="brandView" class="hidden">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div>
+          <h2 style="font-size:1.05rem;">各品牌平均性能分析</h2>
+          <p style="font-size:0.8rem; color:var(--muted);">僅針對已查證數值計算平均值；未確認欄位不列入平均計算</p>
+        </div>
+        <select id="brandSortSelect">
+          <option value="avgPower">依平均馬力排序</option>
+          <option value="avgAccel">依平均 0-100 加速排序</option>
+          <option value="avgTopSpeed">依平均極速排序</option>
+          <option value="count">依收錄車款數排序</option>
+        </select>
+      </div>
+      <div class="brand-grid" id="brandCompareGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. 我的收藏車庫 -->
+  <section id="garageView" class="hidden">
+    <div class="panel" style="margin-bottom:18px;" id="garageSummary"></div>
+    <div class="car-grid" id="garageGrid"></div>
+  </section>
+
+  <!-- 6. 車款推薦系統 -->
+  <section id="recommendView" class="hidden">
+    <div class="panel">
+      <h2 style="font-size:1.05rem; margin-bottom:6px;">🎯 個人化性能車款推薦</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">選擇您的駕駛偏好，系統將依據各車款已驗證數據進行加權推薦</p>
+      <div class="rec-form">
+        <div>
+          <label>駕駛與用車取向</label>
+          <select id="recGoal">
+            <option value="track">極致賽道操控（重視加速與輕量化）</option>
+            <option value="straight">直線猛獸狂暴推力（重視大馬力與扭力）</option>
+            <option value="daily">四門/旅行車兼顧實用性能</option>
+            <option value="topspeed">極速巡航王者（重視極速與高馬重比）</option>
+            <option value="pure">純粹後驅操駕樂趣</option>
+          </select>
+        </div>
+        <div>
+          <label>偏好動力類型</label>
+          <select id="recFuel">
+            <option value="ALL">不限動力</option>
+            <option value="汽油">純汽油引擎</option>
+            <option value="油電">油電混合</option>
+            <option value="插電式油電">插電式油電</option>
+            <option value="純電">純電動力</option>
+          </select>
+        </div>
+        <div>
+          <label>偏好國家產地</label>
+          <select id="recCountry"><option value="ALL">全球不限</option></select>
+        </div>
+        <div>
+          <label>驅動方式偏好</label>
+          <select id="recDrive">
+            <option value="ALL">不限驅動</option>
+            <option value="AWD">四輪驅動 (穩定高抓地)</option>
+            <option value="RWD">後輪驅動 (純粹靈活)</option>
+            <option value="FWD">前輪驅動 (鋼砲樂趣)</option>
+          </select>
+        </div>
+      </div>
+      <div class="car-grid" id="recommendGrid"></div>
+    </div>
+  </section>
 </main>
 
-<!-- 底部浮動比較列 -->
 <div class="compare-dock hidden" id="compareDock">
-  <span id="dockText" style="font-size:0.85rem;">已選 0 台車進行比較</span>
+  <span id="dockText" style="font-size:0.84rem;">已選 0 台車比較</span>
   <button class="btn btn-primary" id="goCompareBtn">前往 PK 比較 →</button>
 </div>
 
-<!-- 詳細規格彈窗 -->
 <div class="modal-backdrop hidden" id="detailModal">
   <div class="modal-card">
     <div class="modal-header">
@@ -561,32 +535,38 @@
 </div>
 
 <script>
-  const CARS = [
-    { id: "01", brand: "Audi", name: "Audi TT RS Coupé iconic edition", year: 2023, engine: "2.5L 直列5缸渦輪增壓", power: 400, torque: 480, accel: 3.7, topSpeed: 280, weight: 1450, drive: "AWD", driveLabel: "quattro 四驅", gearbox: "7速 S tronic", body: "雙門跑車", note: "25週年限量100台紀念版，經典五缸聲浪。" },
-    { id: "02", brand: "Audi", name: "Audi R8 Coupé V10 GT RWD", year: 2023, engine: "5.2L V10 自然進氣", power: 620, torque: 565, accel: 3.4, topSpeed: 320, weight: 1570, drive: "RWD", driveLabel: "後輪驅動", gearbox: "7速 S tronic", body: "中置超跑", note: "全球限量333台，R8 V10 純粹後驅最終告別作。" },
-    { id: "03", brand: "Audi", name: "Audi RS 3 Sportback (8Y)", year: 2022, engine: "2.5L 直列5缸渦輪增壓", power: 400, torque: 500, accel: 3.8, topSpeed: 290, weight: 1570, drive: "AWD", driveLabel: "quattro (Torque Splitter)", gearbox: "7速 S tronic", body: "五門鋼砲", note: "配備 RS 後軸扭力分配器，支援甩尾模式。" },
-    { id: "04", brand: "Porsche", name: "Porsche 911 GT3 RS (992)", year: 2023, engine: "4.0L 水平對臥6缸自然進氣", power: 525, torque: 465, accel: 3.2, topSpeed: 296, weight: 1450, drive: "RWD", driveLabel: "後輪驅動", gearbox: "7速 PDK", body: "賽道跑車", note: "9,000 rpm 紅線與主動 DRS 尾翼，285 km/h 可產生 860 kg 下壓力。" },
-    { id: "05", brand: "Porsche", name: "Porsche Panamera Turbo S E-Hybrid Executive", year: 2021, engine: "4.0L V8 雙渦輪 + 油電", power: 700, torque: 870, accel: 3.3, topSpeed: 315, weight: 2445, drive: "AWD", driveLabel: "全輪驅動", gearbox: "8速 PDK", body: "長軸旗艦房跑", note: "長軸豪華座艙結合 700 PS 綜效猛爆推力。" },
-    { id: "06", brand: "Porsche", name: "Porsche 718 Cayman GT4 RS", year: 2022, engine: "4.0L 水平對臥6缸自然進氣", power: 500, torque: 450, accel: 3.4, topSpeed: 315, weight: 1415, drive: "RWD", driveLabel: "中置後驅", gearbox: "7速 PDK", body: "中置賽道跑車", note: "全場最輕量 1,415 kg，移植 GT3 高轉速引擎。" },
-    { id: "07", brand: "Porsche", name: "Porsche 911 Turbo S T-Hybrid (992.2)", year: 2026, engine: "3.6L 水平對臥6缸 eTurbo 混動", power: 711, torque: 800, accel: 2.5, topSpeed: 322, weight: 1725, drive: "AWD", driveLabel: "全輪驅動", gearbox: "8速 PDK", body: "旗艦性能跑車", note: "史上最強量產 911，T-Hybrid 消除渦輪遲滯，零百僅 2.5 秒。" },
-    { id: "08", brand: "AMG", name: "Mercedes-AMG A 45 S 4MATIC+", year: 2020, engine: "2.0L 直列4缸渦輪增壓", power: 421, torque: 500, accel: 3.9, topSpeed: 270, weight: 1635, drive: "AWD", driveLabel: "4MATIC+ 四驅", gearbox: "8速 AMG DCT", body: "五門鋼砲", note: "地表最強量產四缸 M139 引擎，每公升輸出突破 210 PS。" },
-    { id: "09", brand: "AMG", name: "Mercedes-AMG GT 63 S 4MATIC+ 4-Door", year: 2019, engine: "4.0L V8 雙渦輪增壓", power: 639, torque: 900, accel: 3.2, topSpeed: 315, weight: 2045, drive: "AWD", driveLabel: "4MATIC+ 四驅", gearbox: "9速 AMG MCT", body: "四門性能轎跑", note: "900 Nm 全場扭力王，兼顧四門實用與紐柏林刷圈實力。" },
-    { id: "10", brand: "AMG", name: "Mercedes-AMG E 63 S 4MATIC+ (W213)", year: 2017, engine: "4.0L V8 雙渦輪增壓", power: 612, torque: 850, accel: 3.4, topSpeed: 300, weight: 1955, drive: "AWD", driveLabel: "4MATIC+ 四驅", gearbox: "9速 AMG MCT", body: "中大型性能房車", note: "首創可切換純後驅 Drift Mode 的四驅性能主管房車。" },
-    { id: "11", brand: "AMG", name: "Mercedes-AMG C 63 S Sedan (W205)", year: 2015, engine: "4.0L V8 雙渦輪增壓", power: 510, torque: 700, accel: 4.0, topSpeed: 290, weight: 1655, drive: "RWD", driveLabel: "後輪驅動", gearbox: "7速 AMG MCT", body: "中型性能房車", note: "純種後驅 V8 肌肉房車經典代表，聲浪渾厚。" },
-    { id: "12", brand: "BMW", name: "BMW M8 Competition Coupé (F92)", year: 2020, engine: "4.4L V8 雙渦輪增壓", power: 625, torque: 750, accel: 3.2, topSpeed: 305, weight: 1885, drive: "AWD", driveLabel: "M xDrive 四驅", gearbox: "8速 M Steptronic", body: "旗艦雙門 GT", note: "BMW M 旗艦 GT 跑車，M xDrive 兼具爆發力與高速穩定度。" },
-    { id: "13", brand: "BMW", name: "BMW M5 Sedan (F90)", year: 2018, engine: "4.4L V8 雙渦輪增壓", power: 600, torque: 750, accel: 3.4, topSpeed: 305, weight: 1855, drive: "AWD", driveLabel: "M xDrive 四驅", gearbox: "8速 M Steptronic", body: "中大型性能房車", note: "首款導入 M xDrive 可切換純後驅模式的世代 M5。" },
-    { id: "14", brand: "BMW", name: "BMW M3 Competition Sedan (G80)", year: 2021, engine: "3.0L 直列6缸雙渦輪", power: 510, torque: 650, accel: 3.9, topSpeed: 290, weight: 1730, drive: "RWD", driveLabel: "後輪驅動", gearbox: "8速 M Steptronic", body: "中型性能房車", note: "經典 S58 直六雙渦輪引擎，操駕回饋極具樂趣。" },
-    { id: "15", brand: "BMW", name: "BMW M4 Competition M xDrive LCI (G82)", year: 2025, engine: "3.0L 直列6缸雙渦輪", power: 530, torque: 650, accel: 3.5, topSpeed: 290, weight: 1775, drive: "AWD", driveLabel: "M xDrive 四驅", gearbox: "8速 M Steptronic", body: "雙門性能轎跑", note: "2025 小改款馬力提升至 530 PS，搭配新式箭矢頭燈與引擎蓋條紋。" },
-    { id: "16", brand: "Audi", name: "Audi RS 6 Avant (C8)", year: 2020, engine: "4.0L V8 雙渦輪 + 48V", power: 600, torque: 800, accel: 3.6, topSpeed: 305, weight: 2075, drive: "AWD", driveLabel: "quattro 四驅", gearbox: "8速 tiptronic", body: "性能旅行車", note: "全場唯一高性能旅行車，兼顧超跑級推力與家庭裝載空間。" }
-  ].map(c => ({
-    ...c,
-    pwrWeight: +(c.power / (c.weight / 1000)).toFixed(1)
-  }));
+  const VERIFIED_BASE_DATE = "2026-12-08";
 
+  // 現有 16 台德系基準資料（嚴格對齊 27 欄位，未提供欄位標示「未確認」）
+  const BASE_16_CARS = [
+    { id: "01", brand: "Audi", model: "TT RS Coupé iconic edition", country: "德國", year: 2023, generation: "8S", trim: "iconic edition", bodyType: "雙門跑車", engineCode: "未確認", displacement: "2.5L", cylinders: "5缸", horsepower: 400, torque: 480, zeroTo100: 3.7, zeroTo200: "未確認", topSpeed: 280, curbWeight: 1450, transmission: "7速 S tronic", drivetrain: "AWD (quattro 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "25週年限量100台紀念版，經典五缸聲浪。" },
+    { id: "02", brand: "Audi", model: "R8 Coupé V10 GT RWD", country: "德國", year: 2023, generation: "4S", trim: "V10 GT RWD", bodyType: "中置超跑", engineCode: "未確認", displacement: "5.2L", cylinders: "10缸 (V10)", horsepower: 620, torque: 565, zeroTo100: 3.4, zeroTo200: "未確認", topSpeed: 320, curbWeight: 1570, transmission: "7速 S tronic", drivetrain: "RWD (後輪驅動)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "全球限量333台，R8 V10 純粹後驅最終告別作。" },
+    { id: "03", brand: "Audi", model: "RS 3 Sportback", country: "德國", year: 2022, generation: "8Y", trim: "Sportback", bodyType: "五門鋼砲", engineCode: "未確認", displacement: "2.5L", cylinders: "5缸", horsepower: 400, torque: 500, zeroTo100: 3.8, zeroTo200: "未確認", topSpeed: 290, curbWeight: 1570, transmission: "7速 S tronic", drivetrain: "AWD (quattro Torque Splitter)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "配備 RS 後軸扭力分配器，支援甩尾模式。" },
+    { id: "04", brand: "Porsche", model: "911 GT3 RS", country: "德國", year: 2023, generation: "992", trim: "GT3 RS", bodyType: "賽道跑車", engineCode: "未確認", displacement: "4.0L", cylinders: "6缸 (水平對臥)", horsepower: 525, torque: 465, zeroTo100: 3.2, zeroTo200: "未確認", topSpeed: 296, curbWeight: 1450, transmission: "7速 PDK", drivetrain: "RWD (後輪驅動)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "9,000 rpm 紅線與主動 DRS 尾翼，285 km/h 可產生 860 kg 下壓力。" },
+    { id: "05", brand: "Porsche", model: "Panamera Turbo S E-Hybrid Executive", country: "德國", year: 2021, generation: "971", trim: "Turbo S E-Hybrid Executive", bodyType: "長軸旗艦房跑", engineCode: "未確認", displacement: "4.0L", cylinders: "8缸 (V8)", horsepower: 700, torque: 870, zeroTo100: 3.3, zeroTo200: "未確認", topSpeed: 315, curbWeight: 2445, transmission: "8速 PDK", drivetrain: "AWD (全輪驅動)", fuelType: "插電式油電", batteryCapacity: "未確認", range: "未確認", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "長軸豪華座艙結合 700 PS 綜效猛爆推力。" },
+    { id: "06", brand: "Porsche", model: "718 Cayman GT4 RS", country: "德國", year: 2022, generation: "982", trim: "GT4 RS", bodyType: "中置賽道跑車", engineCode: "未確認", displacement: "4.0L", cylinders: "6缸 (水平對臥)", horsepower: 500, torque: 450, zeroTo100: 3.4, zeroTo200: "未確認", topSpeed: 315, curbWeight: 1415, transmission: "7速 PDK", drivetrain: "RWD (中置後驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "全場最輕量 1,415 kg，移植 GT3 高轉速引擎。" },
+    { id: "07", brand: "Porsche", model: "911 Turbo S T-Hybrid", country: "德國", year: 2026, generation: "992.2", trim: "Turbo S", bodyType: "旗艦性能跑車", engineCode: "未確認", displacement: "3.6L", cylinders: "6缸 (水平對臥)", horsepower: 711, torque: 800, zeroTo100: 2.5, zeroTo200: "未確認", topSpeed: 322, curbWeight: 1725, transmission: "8速 PDK", drivetrain: "AWD (全輪驅動)", fuelType: "油電", batteryCapacity: "未確認", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "史上最強量產 911，T-Hybrid 消除渦輪遲滯，零百僅 2.5 秒。" },
+    { id: "08", brand: "Mercedes-AMG", model: "A 45 S 4MATIC+", country: "德國", year: 2020, generation: "W177", trim: "45 S", bodyType: "五門鋼砲", engineCode: "M139", displacement: "2.0L", cylinders: "4缸", horsepower: 421, torque: 500, zeroTo100: 3.9, zeroTo200: "未確認", topSpeed: 270, curbWeight: 1635, transmission: "8速 AMG DCT", drivetrain: "AWD (4MATIC+ 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "地表最強量產四缸 M139 引擎，每公升輸出突破 210 PS。" },
+    { id: "09", brand: "Mercedes-AMG", model: "GT 63 S 4MATIC+ 4-Door", country: "德國", year: 2019, generation: "X290", trim: "63 S", bodyType: "四門性能轎跑", engineCode: "未確認", displacement: "4.0L", cylinders: "8缸 (V8)", horsepower: 639, torque: 900, zeroTo100: 3.2, zeroTo200: "未確認", topSpeed: 315, curbWeight: 2045, transmission: "9速 AMG MCT", drivetrain: "AWD (4MATIC+ 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "900 Nm 扭力猛獸，兼顧四門實用與紐柏林刷圈實力。" },
+    { id: "10", brand: "Mercedes-AMG", model: "E 63 S 4MATIC+", country: "德國", year: 2017, generation: "W213", trim: "63 S", bodyType: "中大型性能房車", engineCode: "未確認", displacement: "4.0L", cylinders: "8缸 (V8)", horsepower: 612, torque: 850, zeroTo100: 3.4, zeroTo200: "未確認", topSpeed: 300, curbWeight: 1955, transmission: "9速 AMG MCT", drivetrain: "AWD (4MATIC+ 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "首創可切換純後驅 Drift Mode 的四驅性能主管房車。" },
+    { id: "11", brand: "Mercedes-AMG", model: "C 63 S Sedan", country: "德國", year: 2015, generation: "W205", trim: "63 S", bodyType: "中型性能房車", engineCode: "未確認", displacement: "4.0L", cylinders: "8缸 (V8)", horsepower: 510, torque: 700, zeroTo100: 4.0, zeroTo200: "未確認", topSpeed: 290, curbWeight: 1655, transmission: "7速 AMG MCT", drivetrain: "RWD (後輪驅動)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "純種後驅 V8 肌肉房車經典代表，聲浪渾厚。" },
+    { id: "12", brand: "BMW", model: "M8 Competition Coupé", country: "德國", year: 2020, generation: "F92", trim: "Competition", bodyType: "旗艦雙門 GT", engineCode: "未確認", displacement: "4.4L", cylinders: "8缸 (V8)", horsepower: 625, torque: 750, zeroTo100: 3.2, zeroTo200: "未確認", topSpeed: 305, curbWeight: 1885, transmission: "8速 M Steptronic", drivetrain: "AWD (M xDrive 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "BMW M 旗艦 GT 跑車，M xDrive 兼具爆發力與高速穩定度。" },
+    { id: "13", brand: "BMW", model: "M5 Sedan", country: "德國", year: 2018, generation: "F90", trim: "Standard", bodyType: "中大型性能房車", engineCode: "未確認", displacement: "4.4L", cylinders: "8缸 (V8)", horsepower: 600, torque: 750, zeroTo100: 3.4, zeroTo200: "未確認", topSpeed: 305, curbWeight: 1855, transmission: "8速 M Steptronic", drivetrain: "AWD (M xDrive 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "首款導入 M xDrive 可切換純後驅模式的世代 M5。" },
+    { id: "14", brand: "BMW", model: "M3 Competition Sedan", country: "德國", year: 2021, generation: "G80", trim: "Competition", bodyType: "中型性能房車", engineCode: "S58", displacement: "3.0L", cylinders: "6缸 (直列)", horsepower: 510, torque: 650, zeroTo100: 3.9, zeroTo200: "未確認", topSpeed: 290, curbWeight: 1730, transmission: "8速 M Steptronic", drivetrain: "RWD (後輪驅動)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "經典 S58 直六雙渦輪引擎，操駕回饋極具樂趣。" },
+    { id: "15", brand: "BMW", model: "M4 Competition M xDrive LCI", country: "德國", year: 2025, generation: "G82", trim: "Competition M xDrive", bodyType: "雙門性能轎跑", engineCode: "未確認", displacement: "3.0L", cylinders: "6缸 (直列)", horsepower: 530, torque: 650, zeroTo100: 3.5, zeroTo200: "未確認", topSpeed: 290, curbWeight: 1775, transmission: "8速 M Steptronic", drivetrain: "AWD (M xDrive 四驅)", fuelType: "汽油", batteryCapacity: "不適用", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "2025 小改款馬力提升至 530 PS，搭配新式箭矢頭燈與引擎蓋條紋。" },
+    { id: "16", brand: "Audi", model: "RS 6 Avant", country: "德國", year: 2020, generation: "C8", trim: "Avant", bodyType: "性能旅行車", engineCode: "未確認", displacement: "4.0L", cylinders: "8缸 (V8)", horsepower: 600, torque: 800, zeroTo100: 3.6, zeroTo200: "未確認", topSpeed: 305, curbWeight: 2075, transmission: "8速 tiptronic", drivetrain: "AWD (quattro 四驅)", fuelType: "油電", batteryCapacity: "不適用 (48V輕油電)", range: "不適用", imageUrl: "未確認", imageSource: "未確認", imageLicense: "未確認", specSource: "原系統既有資料", verifiedDate: VERIFIED_BASE_DATE, note: "全場早期經典高性能旅行車，兼顧超跑級推力與家庭裝載空間。" }
+  ];
+
+  let CARS = [];
   const uploadedImages = {};
-  let selectedCompare = ["07", "04", "09"]; // 預設比較 3 台熱門指標車
+  let selectedCompare = ["07", "04", "09"];
+  let favorites = new Set(JSON.parse(localStorage.getItem("auto_arena_favorites") || "[]"));
+
   let state = {
+    country: "ALL",
+    fuel: "ALL",
     brand: "ALL",
+    body: "ALL",
     drive: "ALL",
     search: "",
     sort: "id",
@@ -594,30 +574,103 @@
     tableSortAsc: true
   };
 
-  // 圖片路徑自動嘗試 + 預設 SVG 佔位圖
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+  }
+
+  function num(v) {
+    if (v === null || v === undefined || v === "" || v === "未確認" || v === "不適用") return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function formatVal(v, suffix = "") {
+    if (v === null || v === undefined || v === "" || v === "未確認") {
+      return `<span class="unconfirmed">未確認</span>`;
+    }
+    return `${esc(v)}${suffix ? " " + suffix : ""}`;
+  }
+
+  function driveCode(str) {
+    const u = String(str || "").toUpperCase();
+    if (u.includes("AWD") || u.includes("4WD") || u.includes("4MATIC") || u.includes("QUATTRO") || u.includes("XDRIVE")) return "AWD";
+    if (u.includes("FWD") || u.includes("前輪")) return "FWD";
+    if (u.includes("RWD") || u.includes("後輪") || u.includes("後驅")) return "RWD";
+    return "OTHER";
+  }
+
+  function normalizeCars(rawList) {
+    return rawList.map(c => {
+      const hp = num(c.horsepower);
+      const wt = num(c.curbWeight);
+      return {
+        ...c,
+        id: String(c.id).padStart(2, "0"),
+        pwrWeight: (hp && wt) ? +(hp / (wt / 1000)).toFixed(1) : null,
+        _driveCode: driveCode(c.drivetrain)
+      };
+    });
+  }
+
+  // 車款專屬預設 SVG（確保不同車款絕不共用錯誤圖片）
+  function getBrandColor(brand) {
+    const palette = {
+      "Audi": "#ef4444", "Porsche": "#f59e0b", "Mercedes-AMG": "#10b981", "BMW": "#3b82f6",
+      "Ferrari": "#dc2626", "Lamborghini": "#eab308", "McLaren": "#f97316", "Aston Martin": "#059669",
+      "Nissan": "#e11d48", "Toyota": "#ef4444", "Honda": "#dc2626", "Lexus": "#6366f1",
+      "Chevrolet": "#eab308", "Ford": "#2563eb", "Dodge": "#ef4444", "Tesla": "#e11d48",
+      "Hyundai": "#0ea5e9", "Koenigsegg": "#f59e0b", "Rimac": "#06b6d4"
+    };
+    return palette[brand] || "#38bdf8";
+  }
+
   function getFallbackSvg(car) {
-    const colorMap = { Audi: "#ef4444", Porsche: "#f59e0b", AMG: "#10b981", BMW: "#3b82f6" };
-    const col = colorMap[car.brand] || "#38bdf8";
+    const col = getBrandColor(car.brand);
+    const title = `${car.brand} ${car.model}`.slice(0, 34);
+    const sub = `${car.country} · ${car.year} · ${car.generation !== "未確認" ? car.generation : car.bodyType}`;
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400' viewBox='0 0 640 400'>
-      <defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#131822'/><stop offset='100%' stop-color='#1e293b'/></linearGradient></defs>
-      <rect width='640' height='400' fill='url(#g)'/>
-      <circle cx='540' cy='80' r='110' fill='${col}' opacity='0.14'/>
-      <text x='320' y='170' fill='${col}' font-family='sans-serif' font-size='64' font-weight='800' text-anchor='middle'>#${car.id}</text>
-      <text x='320' y='225' fill='#f8fafc' font-family='sans-serif' font-size='22' font-weight='700' text-anchor='middle'>${car.name}</text>
-      <text x='320' y='265' fill='#94a3b8' font-family='sans-serif' font-size='15' text-anchor='middle'>請放入 ${car.id}.jpg 或點擊上方「載入圖片」按鈕匯入</text>
+      <defs>
+        <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+          <stop offset='0%' stop-color='#0f172a'/><stop offset='100%' stop-color='#1e293b'/>
+        </linearGradient>
+      </defs>
+      <rect width='640' height='400' fill='url(#bg)'/>
+      <circle cx='530' cy='70' r='130' fill='${col}' opacity='0.14'/>
+      <circle cx='110' cy='340' r='100' fill='${col}' opacity='0.09'/>
+      <path d='M130 275 Q220 220 350 225 L475 245 Q520 252 525 275 Z' fill='none' stroke='${col}' stroke-width='2.5' opacity='0.45'/>
+      <circle cx='215' cy='278' r='22' fill='#0f172a' stroke='${col}' stroke-width='2.5' opacity='0.5'/>
+      <circle cx='445' cy='278' r='22' fill='#0f172a' stroke='${col}' stroke-width='2.5' opacity='0.5'/>
+      <text x='320' y='122' fill='${col}' font-family='sans-serif' font-size='44' font-weight='800' text-anchor='middle'>#${esc(car.id)}</text>
+      <text x='320' y='168' fill='#f8fafc' font-family='sans-serif' font-size='21' font-weight='700' text-anchor='middle'>${esc(title)}</text>
+      <text x='320' y='200' fill='#94a3b8' font-family='sans-serif' font-size='14' text-anchor='middle'>${esc(sub)}</text>
+      <text x='320' y='348' fill='#64748b' font-family='sans-serif' font-size='12' text-anchor='middle'>車款專屬預設圖卡｜待補充或載入真實授權照片</text>
     </svg>`;
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
   function applyCarImage(imgEl, car) {
+    imgEl.referrerPolicy = "no-referrer";
     if (uploadedImages[car.id]) {
       imgEl.src = uploadedImages[car.id];
       return;
     }
-    const candidates = [
-      `${car.id}.jpg`, `${car.id}.png`, `${car.id}.webp`, `${car.id}.jpeg`,
-      `images/${car.id}.jpg`, `images/${car.id}.png`, `images/${car.id}.webp`
-    ];
+
+    const candidates = [];
+    if (car.imageUrl && car.imageUrl !== "未確認") {
+      candidates.push(car.imageUrl);
+    }
+    if (Number(car.id) <= 16) {
+      candidates.push(
+        `${car.id}.jpg`, `${car.id}.png`, `${car.id}.webp`, `${car.id}.jpeg`,
+        `images/${car.id}.jpg`, `images/${car.id}.png`, `images/${car.id}.webp`
+      );
+    }
+
+    if (!candidates.length) {
+      imgEl.src = getFallbackSvg(car);
+      return;
+    }
+
     let idx = 0;
     imgEl.onerror = () => {
       idx++;
@@ -631,107 +684,209 @@
     imgEl.src = candidates[0];
   }
 
-  // 圖片批量匯入處理
+  // 載入資料：BASE_16_CARS + data/cars-84.json（若存在）
+  async function initData() {
+    let combined = [...BASE_16_CARS];
+    try {
+      const res = await fetch("data/cars-84.json", { cache: "no-store" });
+      if (res.ok) {
+        const extra = await res.json();
+        if (Array.isArray(extra)) combined = [...combined, ...extra];
+      }
+    } catch (_) {
+      // 尚未建立 data/cars-84.json 時自動優雅降級為現有資料
+    }
+    loadDataset(combined);
+  }
+
+  function loadDataset(list) {
+    // 依 ID 去重並排序
+    const map = new Map();
+    list.forEach(item => {
+      if (item && item.id) map.set(String(item.id).padStart(2, "0"), item);
+    });
+    CARS = normalizeCars([...map.values()].sort((a, b) => Number(a.id) - Number(b.id)));
+    document.getElementById("headerSubtitle").textContent =
+      `目前收錄 ${CARS.length} / 100 台車款｜支援多維篩選、PK 雷達圖、品牌平均比較與收藏車庫`;
+    buildDynamicFilters();
+    renderAll();
+  }
+
+  // 本機圖片 & JSON 匯入
   document.getElementById("imgUploadInput").addEventListener("change", (e) => {
     const files = Array.from(e.target.files || []).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-    if (!files.length) return;
     files.forEach((file, index) => {
       const match = file.name.match(/(?:^|\D)(0?[1-9]|1[0-6])(?:\D|$)/);
       const id = match ? match[1].padStart(2, "0") : (index < 16 ? String(index + 1).padStart(2, "0") : null);
-      if (id && Number(id) >= 1 && Number(id) <= 16) {
-        uploadedImages[id] = URL.createObjectURL(file);
-      }
+      if (id && Number(id) >= 1 && Number(id) <= 16) uploadedImages[id] = URL.createObjectURL(file);
     });
     renderGrid();
-    renderCompare();
+    renderGarage();
   });
 
-  // 渲染四大性能王 KPI
+  document.getElementById("jsonUploadInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      if (Array.isArray(parsed)) {
+        loadDataset([...BASE_16_CARS, ...parsed]);
+        alert(`成功匯入 ${parsed.length} 筆車款資料，目前總計 ${CARS.length} 台！`);
+      } else {
+        alert("JSON 格式錯誤：根層級必須為車款陣列 [...]");
+      }
+    } catch (err) {
+      alert("JSON 解析失敗：" + err.message);
+    }
+  });
+
+  // 動態建立分類選項
+  function buildDynamicFilters() {
+    const countries = ["ALL", ...new Set(CARS.map(c => c.country))];
+    const fuels = ["ALL", "汽油", "油電", "插電式油電", "純電"];
+    const brands = [...new Set(CARS.map(c => c.brand))].sort();
+    const bodies = [...new Set(CARS.map(c => c.bodyType))].sort();
+
+    document.getElementById("countryChips").innerHTML = `<span style="font-size:0.78rem;color:var(--muted);margin-right:4px;">國家：</span>` +
+      countries.map(ct => {
+        const count = ct === "ALL" ? CARS.length : CARS.filter(c => c.country === ct).length;
+        return `<button class="chip ${state.country === ct ? "active" : ""}" data-country="${esc(ct)}">${ct === "ALL" ? "全部國家" : esc(ct)} (${count})</button>`;
+      }).join("");
+
+    document.getElementById("fuelChips").innerHTML = `<span style="font-size:0.78rem;color:var(--muted);margin-right:4px;">動力：</span>` +
+      fuels.map(fl => {
+        const count = fl === "ALL" ? CARS.length : CARS.filter(c => c.fuelType === fl).length;
+        return `<button class="chip ${state.fuel === fl ? "active" : ""}" data-fuel="${esc(fl)}">${fl === "ALL" ? "全部動力" : esc(fl)} (${count})</button>`;
+      }).join("");
+
+    document.getElementById("brandFilter").innerHTML = `<option value="ALL">全部品牌 (${brands.length})</option>` +
+      brands.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+
+    document.getElementById("bodyFilter").innerHTML = `<option value="ALL">全部車輛類型</option>` +
+      bodies.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+
+    document.getElementById("recCountry").innerHTML = `<option value="ALL">全球不限</option>` +
+      countries.filter(x => x !== "ALL").map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+    document.querySelectorAll("#countryChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.country = btn.dataset.country;
+        document.querySelectorAll("#countryChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll("#fuelChips .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.fuel = btn.dataset.fuel;
+        document.querySelectorAll("#fuelChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+        renderGrid();
+      });
+    });
+  }
+
   function renderKPIs() {
-    const maxPower = [...CARS].sort((a, b) => b.power - a.power)[0];
-    const fastest = [...CARS].sort((a, b) => a.accel - b.accel)[0];
-    const maxTorque = [...CARS].sort((a, b) => b.torque - a.torque)[0];
-    const bestRatio = [...CARS].sort((a, b) => b.pwrWeight - a.pwrWeight)[0];
+    const withPower = CARS.filter(c => num(c.horsepower) !== null).sort((a, b) => num(b.horsepower) - num(a.horsepower));
+    const withAccel = CARS.filter(c => num(c.zeroTo100) !== null).sort((a, b) => num(a.zeroTo100) - num(b.zeroTo100));
+    const withTorque = CARS.filter(c => num(c.torque) !== null).sort((a, b) => num(b.torque) - num(a.torque));
+    const withSpeed = CARS.filter(c => num(c.topSpeed) !== null).sort((a, b) => num(b.topSpeed) - num(a.topSpeed));
 
     const kpis = [
-      { label: "🔥 最大馬力王", val: `${maxPower.power} PS`, car: `#${maxPower.id} ${maxPower.name}` },
-      { label: "⚡ 零百加速王", val: `${fastest.accel} 秒`, car: `#${fastest.id} ${fastest.name}` },
-      { label: "💪 最大扭力王", val: `${maxTorque.torque} Nm`, car: `#${maxTorque.id} ${maxTorque.name}` },
-      { label: "⚖️ 最佳馬力重量比", val: `${bestRatio.pwrWeight} PS/噸`, car: `#${bestRatio.id} ${bestRatio.name}` }
+      { label: "🔥 最大馬力王", val: withPower[0] ? `${withPower[0].horsepower} PS` : "未確認", car: withPower[0] ? `#${withPower[0].id} ${withPower[0].brand} ${withPower[0].model}` : "-" },
+      { label: "⚡ 零百加速王", val: withAccel[0] ? `${withAccel[0].zeroTo100} 秒` : "未確認", car: withAccel[0] ? `#${withAccel[0].id} ${withAccel[0].brand} ${withAccel[0].model}` : "-" },
+      { label: "💪 最大扭力王", val: withTorque[0] ? `${withTorque[0].torque} Nm` : "未確認", car: withTorque[0] ? `#${withTorque[0].id} ${withTorque[0].brand} ${withTorque[0].model}` : "-" },
+      { label: "🚀 最高極速王", val: withSpeed[0] ? `${withSpeed[0].topSpeed} km/h` : "未確認", car: withSpeed[0] ? `#${withSpeed[0].id} ${withSpeed[0].brand} ${withSpeed[0].model}` : "-" }
     ];
     document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
       <div class="kpi-card">
         <div class="kpi-label">${k.label}</div>
-        <div class="kpi-value">${k.val}</div>
-        <div class="kpi-car">${k.car}</div>
+        <div class="kpi-value">${esc(k.val)}</div>
+        <div class="kpi-car">${esc(k.car)}</div>
       </div>
     `).join("");
   }
 
-  // 篩選與排序
+  function sortNullSafe(aVal, bVal, desc = true) {
+    if (aVal === null && bVal === null) return 0;
+    if (aVal === null) return 1;
+    if (bVal === null) return -1;
+    return desc ? bVal - aVal : aVal - bVal;
+  }
+
   function getFilteredCars() {
     return CARS.filter(c => {
+      if (state.country !== "ALL" && c.country !== state.country) return false;
+      if (state.fuel !== "ALL" && c.fuelType !== state.fuel) return false;
       if (state.brand !== "ALL" && c.brand !== state.brand) return false;
-      if (state.drive !== "ALL" && c.drive !== state.drive) return false;
+      if (state.body !== "ALL" && c.bodyType !== state.body) return false;
+      if (state.drive !== "ALL" && c._driveCode !== state.drive) return false;
       if (state.search.trim()) {
         const q = state.search.trim().toLowerCase();
-        if (!`${c.id} ${c.name} ${c.engine} ${c.body}`.toLowerCase().includes(q)) return false;
+        const hay = `${c.id} ${c.brand} ${c.model} ${c.country} ${c.generation} ${c.engineCode} ${c.bodyType}`.toLowerCase();
+        if (!hay.includes(q)) return false;
       }
       return true;
     }).sort((a, b) => {
       switch (state.sort) {
-        case "power": return b.power - a.power;
-        case "torque": return b.torque - a.torque;
-        case "accel": return a.accel - b.accel;
-        case "topSpeed": return b.topSpeed - a.topSpeed;
-        case "pwrWeight": return b.pwrWeight - a.pwrWeight;
+        case "power": return sortNullSafe(num(a.horsepower), num(b.horsepower), true);
+        case "torque": return sortNullSafe(num(a.torque), num(b.torque), true);
+        case "accel": return sortNullSafe(num(a.zeroTo100), num(b.zeroTo100), false);
+        case "topSpeed": return sortNullSafe(num(a.topSpeed), num(b.topSpeed), true);
+        case "weight": return sortNullSafe(num(a.curbWeight), num(b.curbWeight), false);
+        case "pwrWeight": return sortNullSafe(a.pwrWeight, b.pwrWeight, true);
         default: return Number(a.id) - Number(b.id);
       }
     });
   }
 
-  // 渲染車款卡片
+  function createCarCard(car, extraNote = "") {
+    const isSelected = selectedCompare.includes(car.id);
+    const isFav = favorites.has(car.id);
+    const card = document.createElement("article");
+    card.className = `car-card ${isSelected ? "selected" : ""}`;
+    card.innerHTML = `
+      <div class="img-box">
+        <img alt="${esc(car.brand)} ${esc(car.model)}" loading="lazy" />
+        <span class="badge-id">#${esc(car.id)}</span>
+        <span class="badge-brand" style="background:${getBrandColor(car.brand)}">${esc(car.brand)}</span>
+        <span class="badge-country">${esc(car.country)}</span>
+        <span class="badge-fuel">${esc(car.fuelType)}</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="car-title">${esc(car.brand)} ${esc(car.model)}</div>
+          <div class="car-sub">${esc(car.year)}｜${esc(car.bodyType)}｜${esc(car.drivetrain)}</div>
+        </div>
+        ${extraNote ? `<div class="rec-reason">${esc(extraNote)}</div>` : ""}
+        <div class="specs-mini">
+          <div class="spec-item"><span>最大馬力</span><strong>${formatVal(car.horsepower, "PS")}</strong></div>
+          <div class="spec-item"><span>0-100 km/h</span><strong>${formatVal(car.zeroTo100, "秒")}</strong></div>
+          <div class="spec-item"><span>最高時速</span><strong>${formatVal(car.topSpeed, "km/h")}</strong></div>
+        </div>
+        <div class="card-footer">
+          <button class="btn ${isSelected ? "btn-active" : ""}" data-toggle="${esc(car.id)}">${isSelected ? "✓ 已選PK" : "+ PK"}</button>
+          <button class="btn" data-detail="${esc(car.id)}">詳細規格</button>
+          <button class="btn btn-icon ${isFav ? "btn-fav-active" : ""}" data-fav="${esc(car.id)}" title="收藏至車庫">${isFav ? "♥" : "♡"}</button>
+        </div>
+      </div>
+    `;
+    applyCarImage(card.querySelector("img"), car);
+    card.querySelector("[data-toggle]").addEventListener("click", () => toggleCompare(car.id));
+    card.querySelector("[data-detail]").addEventListener("click", () => openModal(car.id));
+    card.querySelector("[data-fav]").addEventListener("click", () => toggleFavorite(car.id));
+    return card;
+  }
+
   function renderGrid() {
     const grid = document.getElementById("carGrid");
     const list = getFilteredCars();
+    document.getElementById("resultCountText").textContent = `符合條件：${list.length} / ${CARS.length} 台車款`;
+    grid.innerHTML = "";
     if (!list.length) {
       grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:40px;">找不到符合條件的車款。</p>`;
       return;
     }
-    grid.innerHTML = "";
-    list.forEach(car => {
-      const isSelected = selectedCompare.includes(car.id);
-      const card = document.createElement("article");
-      card.className = `car-card ${isSelected ? "selected" : ""}`;
-      card.innerHTML = `
-        <div class="img-box">
-          <img alt="${car.name}" />
-          <span class="badge-id">#${car.id}</span>
-          <span class="badge-brand brand-${car.brand}">${car.brand}</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <div class="car-title">${car.name}</div>
-            <div class="car-sub">${car.year}｜${car.engine}｜${car.driveLabel}</div>
-          </div>
-          <div class="specs-mini">
-            <div class="spec-item"><span>最大馬力</span><strong>${car.power} PS</strong></div>
-            <div class="spec-item"><span>0-100 km/h</span><strong>${car.accel} 秒</strong></div>
-            <div class="spec-item"><span>極速</span><strong>${car.topSpeed} km/h</strong></div>
-          </div>
-          <div class="card-footer">
-            <button class="btn ${isSelected ? "btn-active" : ""}" data-toggle="${car.id}">
-              ${isSelected ? "✓ 已選比較" : "+ 加入比較"}
-            </button>
-            <button class="btn" data-detail="${car.id}">詳細規格</button>
-          </div>
-        </div>
-      `;
-      applyCarImage(card.querySelector("img"), car);
-      card.querySelector(`[data-toggle]`).addEventListener("click", () => toggleCompare(car.id));
-      card.querySelector(`[data-detail]`).addEventListener("click", () => openModal(car.id));
-      grid.appendChild(card);
-    });
+    list.forEach(car => grid.appendChild(createCarCard(car)));
     updateDock();
   }
 
@@ -739,38 +894,46 @@
     if (selectedCompare.includes(id)) {
       selectedCompare = selectedCompare.filter(x => x !== id);
     } else {
-      if (selectedCompare.length >= 3) selectedCompare.shift();
+      if (selectedCompare.length >= 4) selectedCompare.shift();
       selectedCompare.push(id);
     }
     renderGrid();
     renderCompare();
+    renderGarage();
+    renderRecommend();
+  }
+
+  function toggleFavorite(id) {
+    if (favorites.has(id)) favorites.delete(id);
+    else favorites.add(id);
+    localStorage.setItem("auto_arena_favorites", JSON.stringify([...favorites]));
+    document.getElementById("favCountBadge").textContent = favorites.size;
+    renderGrid();
+    renderGarage();
+    renderRecommend();
   }
 
   function updateDock() {
     const dock = document.getElementById("compareDock");
-    const text = document.getElementById("dockText");
-    if (selectedCompare.length === 0) {
+    if (!selectedCompare.length) {
       dock.classList.add("hidden");
     } else {
       dock.classList.remove("hidden");
-      text.textContent = `已選 ${selectedCompare.length} 台車比較 (${selectedCompare.map(id => "#" + id).join(" vs ")})`;
+      document.getElementById("dockText").textContent = `已選 ${selectedCompare.length} 台車 PK (${selectedCompare.map(id => "#" + id).join(" vs ")})`;
     }
   }
 
-  // 渲染 PK 比較面板與雷達圖
   function renderCompare() {
     const selectors = document.getElementById("compareSelectors");
-    const colors = ["#38bdf8", "#f43f5e", "#f59e0b"];
-    const slots = [0, 1, 2];
-
-    selectors.innerHTML = slots.map(idx => {
+    const colors = ["#38bdf8", "#f43f5e", "#f59e0b", "#22c55e"];
+    selectors.innerHTML = [0, 1, 2, 3].map(idx => {
       const currentId = selectedCompare[idx] || "";
       return `
         <div class="selector-box">
-          <label><span class="legend-dot" style="background:${colors[idx]}"></span>比較車輛 ${idx + 1}</label>
+          <label><span class="legend-dot" style="background:${colors[idx]}"></span>PK 車輛 ${idx + 1}</label>
           <select data-slot="${idx}">
             <option value="">-- 不選擇 --</option>
-            ${CARS.map(c => `<option value="${c.id}" ${c.id === currentId ? "selected" : ""}>#${c.id} ${c.name}</option>`).join("")}
+            ${CARS.map(c => `<option value="${esc(c.id)}" ${c.id === currentId ? "selected" : ""}>#${esc(c.id)} ${esc(c.brand)} ${esc(c.model)}</option>`).join("")}
           </select>
         </div>
       `;
@@ -781,11 +944,7 @@
         const slot = Number(e.target.dataset.slot);
         const val = e.target.value;
         const next = [...selectedCompare];
-        if (val) {
-          next[slot] = val;
-        } else {
-          next.splice(slot, 1);
-        }
+        if (val) next[slot] = val; else next.splice(slot, 1);
         selectedCompare = [...new Set(next.filter(Boolean))];
         renderGrid();
         renderCompare();
@@ -797,77 +956,67 @@
 
     const table = document.getElementById("compareTable");
     if (!activeCars.length) {
-      table.innerHTML = `<tr><td style="padding:30px; color:var(--muted);">請至少選擇 1 至 3 台車進行性能對比。</td></tr>`;
+      table.innerHTML = `<tr><td style="padding:30px; color:var(--muted);">請選擇 1 至 4 台車款進行性能 PK。</td></tr>`;
       return;
     }
 
     const metrics = [
-      { key: "power", label: "最大馬力", unit: "PS", best: "max", maxRef: 750 },
-      { key: "torque", label: "最大扭力", unit: "Nm", best: "max", maxRef: 950 },
-      { key: "accel", label: "0-100 km/h 加速", unit: "秒", best: "min", maxRef: 4.5 },
-      { key: "topSpeed", label: "最高極速", unit: "km/h", best: "max", maxRef: 330 },
-      { key: "weight", label: "空車重 (越輕越佳)", unit: "kg", best: "min", maxRef: 2500 },
-      { key: "pwrWeight", label: "馬力重量比", unit: "PS/噸", best: "max", maxRef: 450 }
+      { key: "horsepower", label: "最大馬力", unit: "PS", best: "max", maxRef: 2000 },
+      { key: "torque", label: "最大扭力", unit: "Nm", best: "max", maxRef: 2400 },
+      { key: "zeroTo100", label: "0-100 km/h", unit: "秒", best: "min", maxRef: 5.5 },
+      { key: "topSpeed", label: "最高時速", unit: "km/h", best: "max", maxRef: 480 },
+      { key: "curbWeight", label: "車重 (越輕越佳)", unit: "kg", best: "min", maxRef: 2600 },
+      { key: "pwrWeight", label: "馬力重量比", unit: "PS/噸", best: "max", maxRef: 1100 }
     ];
 
     let html = `
-      <thead>
-        <tr>
-          <th>比較項目</th>
-          ${activeCars.map((c, i) => `
-            <th>
-              <span class="legend-dot" style="background:${colors[i]}"></span>
-              #${c.id} ${c.name}
-            </th>
-          `).join("")}
-        </tr>
-      </thead>
+      <thead><tr>
+        <th>比較項目</th>
+        ${activeCars.map((c, i) => `<th><span class="legend-dot" style="background:${colors[i]}"></span>#${esc(c.id)} ${esc(c.brand)} ${esc(c.model)}</th>`).join("")}
+      </tr></thead>
       <tbody>
-        <tr>
-          <td>動力 / 驅動</td>
-          ${activeCars.map(c => `<td>${c.engine}<br><small style="color:var(--muted)">${c.driveLabel}｜${c.gearbox}</small></td>`).join("")}
-        </tr>
+        <tr><td>國家 / 動力</td>${activeCars.map(c => `<td>${esc(c.country)}｜${esc(c.fuelType)}</td>`).join("")}</tr>
+        <tr><td>驅動 / 變速箱</td>${activeCars.map(c => `<td>${esc(c.drivetrain)}<br><small style="color:var(--muted)">${esc(c.transmission)}</small></td>`).join("")}</tr>
     `;
 
     metrics.forEach(m => {
-      const vals = activeCars.map(c => c[m.key]);
-      const bestVal = m.best === "max" ? Math.max(...vals) : Math.min(...vals);
+      const validVals = activeCars.map(c => num(c[m.key])).filter(v => v !== null);
+      const bestVal = validVals.length > 1 ? (m.best === "max" ? Math.max(...validVals) : Math.min(...validVals)) : null;
       html += `<tr><td>${m.label}</td>`;
       activeCars.forEach((c, i) => {
-        const v = c[m.key];
-        const isWin = activeCars.length > 1 && v === bestVal;
-        const pct = m.best === "max"
-          ? Math.min(100, Math.round((v / m.maxRef) * 100))
-          : Math.min(100, Math.round(((m.maxRef - v) / (m.maxRef - 2.0)) * 100));
-        html += `
-          <td class="${isWin ? "win-cell" : ""}">
+        const v = num(c[m.key]);
+        if (v === null) {
+          html += `<td><span class="unconfirmed">未確認</span></td>`;
+        } else {
+          const isWin = bestVal !== null && v === bestVal;
+          const pct = m.best === "max"
+            ? Math.min(100, Math.round((v / m.maxRef) * 100))
+            : Math.min(100, Math.round(((m.maxRef - v) / (m.maxRef - 1.5)) * 100));
+          html += `<td class="${isWin ? "win-cell" : ""}">
             ${v} ${m.unit} ${isWin ? '<span class="win-tag">勝</span>' : ""}
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(12, pct)}%; background:${colors[i]}"></div></div>
-          </td>
-        `;
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(10, pct)}%; background:${colors[i]}"></div></div>
+          </td>`;
+        }
       });
       html += `</tr>`;
     });
 
-    html += `</tbody>`;
-    table.innerHTML = html;
+    table.innerHTML = html + `</tbody>`;
   }
 
-  // 純 SVG 五維雷達圖
   function drawRadar(cars, colors) {
     const svg = document.getElementById("radarSvg");
     const legend = document.getElementById("radarLegend");
-    const cx = 160, cy = 150, r = 105;
+    const cx = 160, cy = 150, r = 102;
     const axes = [
-      { label: "馬力", fn: c => (c.power - 350) / (740 - 350) },
-      { label: "扭力", fn: c => (c.torque - 400) / (930 - 400) },
-      { label: "加速", fn: c => (4.3 - c.accel) / (4.3 - 2.3) },
-      { label: "極速", fn: c => (c.topSpeed - 250) / (330 - 250) },
-      { label: "馬重比", fn: c => (c.pwrWeight - 230) / (430 - 230) }
+      { label: "馬力", fn: c => { const v = num(c.horsepower); return v ? (v - 250) / 1400 : 0.08; } },
+      { label: "扭力", fn: c => { const v = num(c.torque); return v ? (v - 300) / 1600 : 0.08; } },
+      { label: "加速", fn: c => { const v = num(c.zeroTo100); return v ? (5.0 - v) / 3.2 : 0.08; } },
+      { label: "極速", fn: c => { const v = num(c.topSpeed); return v ? (v - 220) / 230 : 0.08; } },
+      { label: "馬重比", fn: c => c.pwrWeight ? (c.pwrWeight - 180) / 750 : 0.08 }
     ];
 
     let out = "";
-    // 背景五邊形網格
     [0.25, 0.5, 0.75, 1].forEach(scale => {
       const pts = axes.map((_, i) => {
         const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
@@ -875,130 +1024,263 @@
       }).join(" ");
       out += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
     });
-
-    // 軸線與標籤
     axes.forEach((ax, i) => {
       const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
-      const x2 = cx + Math.cos(ang) * r;
-      const y2 = cy + Math.sin(ang) * r;
-      const lx = cx + Math.cos(ang) * (r + 22);
-      const ly = cy + Math.sin(ang) * (r + 22);
-      out += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,0.12)" />`;
-      out += `<text x="${lx}" y="${ly}" fill="#cbd5e1" font-size="12" text-anchor="middle" dominant-baseline="middle">${ax.label}</text>`;
+      out += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang) * r}" y2="${cy + Math.sin(ang) * r}" stroke="rgba(255,255,255,0.12)" />`;
+      out += `<text x="${cx + Math.cos(ang) * (r + 21)}" y="${cy + Math.sin(ang) * (r + 21)}" fill="#cbd5e1" font-size="12" text-anchor="middle" dominant-baseline="middle">${ax.label}</text>`;
     });
-
-    // 繪製各車面積
     cars.forEach((car, idx) => {
       const pts = axes.map((ax, i) => {
-        const norm = Math.max(0.1, Math.min(1, ax.fn(car)));
+        const norm = Math.max(0.08, Math.min(1, ax.fn(car)));
         const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
         return `${cx + Math.cos(ang) * r * norm},${cy + Math.sin(ang) * r * norm}`;
       }).join(" ");
-      out += `<polygon points="${pts}" fill="${colors[idx]}" fill-opacity="0.22" stroke="${colors[idx]}" stroke-width="2.2"/>`;
+      out += `<polygon points="${pts}" fill="${colors[idx]}" fill-opacity="0.2" stroke="${colors[idx]}" stroke-width="2.2"/>`;
     });
-
     svg.innerHTML = out;
-    legend.innerHTML = cars.map((c, i) => `
-      <span><span class="legend-dot" style="background:${colors[i]}"></span>#${c.id} ${c.brand}</span>
-    `).join("");
+    legend.innerHTML = cars.map((c, i) => `<span><span class="legend-dot" style="background:${colors[i]}"></span>#${esc(c.id)} ${esc(c.brand)}</span>`).join("");
   }
 
-  // 渲染 16 車總表
   function renderFullTable() {
     const key = state.tableSortKey;
     const asc = state.tableSortAsc;
     const rows = [...CARS].sort((a, b) => {
-      const va = key === "id" ? Number(a.id) : a[key];
-      const vb = key === "id" ? Number(b.id) : b[key];
-      if (typeof va === "string") return asc ? va.localeCompare(vb) : vb.localeCompare(va);
-      return asc ? va - vb : vb - va;
+      if (key === "id") return asc ? Number(a.id) - Number(b.id) : Number(b.id) - Number(a.id);
+      if (["country", "brand", "fuelType"].includes(key)) {
+        return asc ? String(a[key]).localeCompare(String(b[key])) : String(b[key]).localeCompare(String(a[key]));
+      }
+      return sortNullSafe(num(a[key]), num(b[key]), !asc);
     });
 
     document.getElementById("fullTableBody").innerHTML = rows.map(c => `
-      <tr style="cursor:pointer" onclick="openModal('${c.id}')">
-        <td><strong>#${c.id}</strong></td>
-        <td><span class="badge-brand brand-${c.brand}" style="position:static">${c.brand}</span></td>
-        <td><strong>${c.name}</strong></td>
-        <td style="color:var(--muted)">${c.engine}</td>
-        <td><strong>${c.power}</strong></td>
-        <td>${c.torque}</td>
-        <td><strong style="color:var(--accent)">${c.accel} s</strong></td>
-        <td>${c.topSpeed}</td>
-        <td>${c.weight}</td>
-        <td>${c.pwrWeight} PS/t</td>
-        <td>${c.driveLabel}</td>
+      <tr style="cursor:pointer" onclick="openModal('${esc(c.id)}')">
+        <td><strong>#${esc(c.id)}</strong></td>
+        <td>${esc(c.country)}</td>
+        <td><span class="badge-brand" style="position:static; background:${getBrandColor(c.brand)}">${esc(c.brand)}</span></td>
+        <td><strong>${esc(c.model)}</strong> <small style="color:var(--muted)">(${esc(c.year)})</small></td>
+        <td>${esc(c.fuelType)}</td>
+        <td><strong>${formatVal(c.horsepower)}</strong></td>
+        <td>${formatVal(c.torque)}</td>
+        <td><strong style="color:var(--accent)">${formatVal(c.zeroTo100, "s")}</strong></td>
+        <td>${formatVal(c.topSpeed)}</td>
+        <td>${formatVal(c.curbWeight)}</td>
+        <td>${c.pwrWeight ? c.pwrWeight + " PS/t" : '<span class="unconfirmed">未確認</span>'}</td>
       </tr>
     `).join("");
   }
 
-  // 詳細規格視窗
+  function renderBrandComparison() {
+    const groups = {};
+    CARS.forEach(c => {
+      if (!groups[c.brand]) groups[c.brand] = [];
+      groups[c.brand].push(c);
+    });
+
+    const avgOf = (arr, key) => {
+      const valid = arr.map(x => num(x[key])).filter(v => v !== null);
+      return valid.length ? +(valid.reduce((s, v) => s + v, 0) / valid.length).toFixed(1) : null;
+    };
+
+    const stats = Object.entries(groups).map(([brand, list]) => ({
+      brand,
+      country: list[0].country,
+      count: list.length,
+      avgPower: avgOf(list, "horsepower"),
+      avgTorque: avgOf(list, "torque"),
+      avgAccel: avgOf(list, "zeroTo100"),
+      avgTopSpeed: avgOf(list, "topSpeed"),
+      avgWeight: avgOf(list, "curbWeight")
+    }));
+
+    const mode = document.getElementById("brandSortSelect").value;
+    stats.sort((a, b) => {
+      if (mode === "count") return b.count - a.count;
+      if (mode === "avgAccel") return sortNullSafe(a.avgAccel, b.avgAccel, false);
+      return sortNullSafe(a[mode], b[mode], true);
+    });
+
+    document.getElementById("brandCompareGrid").innerHTML = stats.map(s => `
+      <div class="brand-stat-card">
+        <div class="brand-stat-head">
+          <div>
+            <strong style="font-size:1.05rem;">${esc(s.brand)}</strong>
+            <div style="font-size:0.75rem; color:var(--muted);">${esc(s.country)}</div>
+          </div>
+          <span class="badge-brand" style="position:static; background:${getBrandColor(s.brand)}">${s.count} 台</span>
+        </div>
+        <div class="brand-stat-row"><span>平均最大馬力</span><strong>${s.avgPower !== null ? s.avgPower + " PS" : "未確認"}</strong></div>
+        <div class="brand-stat-row"><span>平均最大扭力</span><strong>${s.avgTorque !== null ? s.avgTorque + " Nm" : "未確認"}</strong></div>
+        <div class="brand-stat-row"><span>平均 0-100 加速</span><strong style="color:var(--accent)">${s.avgAccel !== null ? s.avgAccel + " 秒" : "未確認"}</strong></div>
+        <div class="brand-stat-row"><span>平均最高時速</span><strong>${s.avgTopSpeed !== null ? s.avgTopSpeed + " km/h" : "未確認"}</strong></div>
+        <div class="brand-stat-row"><span>平均車重</span><strong>${s.avgWeight !== null ? s.avgWeight + " kg" : "未確認"}</strong></div>
+      </div>
+    `).join("");
+  }
+
+  function renderGarage() {
+    document.getElementById("favCountBadge").textContent = favorites.size;
+    const favCars = CARS.filter(c => favorites.has(c.id));
+    const summary = document.getElementById("garageSummary");
+    const grid = document.getElementById("garageGrid");
+
+    if (!favCars.length) {
+      summary.innerHTML = `<p style="color:var(--muted);">您的收藏車庫目前是空的。請點擊任意車款卡片右下角的「♡」按鈕加入收藏！</p>`;
+      grid.innerHTML = "";
+      return;
+    }
+
+    const totalHp = favCars.reduce((s, c) => s + (num(c.horsepower) || 0), 0);
+    summary.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="font-size:1.05rem;">❤️ 我的夢想收藏車庫</h2>
+          <p style="font-size:0.84rem; color:var(--muted);">共收藏 ${favCars.length} 台性能車｜已確認總馬力輸出 ${totalHp.toLocaleString()} PS</p>
+        </div>
+        <button class="btn" id="clearGarageBtn">清空車庫</button>
+      </div>
+    `;
+    document.getElementById("clearGarageBtn").addEventListener("click", () => {
+      favorites.clear();
+      localStorage.setItem("auto_arena_favorites", "[]");
+      renderAll();
+    });
+
+    grid.innerHTML = "";
+    favCars.forEach(car => grid.appendChild(createCarCard(car)));
+  }
+
+  function renderRecommend() {
+    const goal = document.getElementById("recGoal").value;
+    const fuel = document.getElementById("recFuel").value;
+    const country = document.getElementById("recCountry").value;
+    const drive = document.getElementById("recDrive").value;
+
+    const pool = CARS.filter(c => {
+      if (fuel !== "ALL" && c.fuelType !== fuel) return false;
+      if (country !== "ALL" && c.country !== country) return false;
+      if (drive !== "ALL" && c._driveCode !== drive) return false;
+      return true;
+    });
+
+    const scored = pool.map(c => {
+      const hp = num(c.horsepower) || 0;
+      const tq = num(c.torque) || 0;
+      const acc = num(c.zeroTo100) || 6.0;
+      const spd = num(c.topSpeed) || 200;
+      const wt = num(c.curbWeight) || 2200;
+      let score = 0, reason = "";
+
+      if (goal === "track") {
+        score = (6.0 - acc) * 35 + (c.pwrWeight || 0) * 0.4 + (wt < 1550 ? 25 : 0);
+        reason = `賽道取向評分佳：0-100 ${c.zeroTo100} 秒 / 車重 ${c.curbWeight} kg`;
+      } else if (goal === "straight") {
+        score = hp * 0.25 + tq * 0.2 + (6.0 - acc) * 30;
+        reason = `直線爆發力強：${c.horsepower} PS / ${c.torque} Nm`;
+      } else if (goal === "daily") {
+        const practical = /房車|旅行|轎跑|鋼砲|SUV|休旅/.test(c.bodyType) ? 80 : 0;
+        score = practical + hp * 0.12 + (6.0 - acc) * 15;
+        reason = `兼顧空間與性能：${c.bodyType} / ${c.horsepower} PS`;
+      } else if (goal === "topspeed") {
+        score = spd * 0.8 + (c.pwrWeight || 0) * 0.35;
+        reason = `高速巡航表現優異：極速 ${c.topSpeed} km/h`;
+      } else {
+        score = (c._driveCode === "RWD" ? 90 : 0) + (c.pwrWeight || 0) * 0.3 + (2000 - wt) * 0.05;
+        reason = `純粹操駕回饋：${c.drivetrain} / 馬重比 ${c.pwrWeight || "未確認"}`;
+      }
+      return { car: c, score, reason };
+    }).sort((a, b) => b.score - a.score).slice(0, 6);
+
+    const grid = document.getElementById("recommendGrid");
+    grid.innerHTML = "";
+    if (!scored.length) {
+      grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1; text-align:center; padding:30px;">目前條件下沒有符合的車款，請放寬篩選條件。</p>`;
+      return;
+    }
+    scored.forEach(item => grid.appendChild(createCarCard(item.car, item.reason)));
+  }
+
   window.openModal = function(id) {
     const car = CARS.find(c => c.id === id);
     if (!car) return;
-    document.getElementById("modalTitle").textContent = `#${car.id} ${car.name} (${car.year})`;
-    const body = document.getElementById("modalBody");
-    body.innerHTML = `
+    document.getElementById("modalTitle").textContent = `#${car.id} ${car.brand} ${car.model} (${car.year})`;
+    const fields = [
+      ["唯一ID", car.id], ["品牌", car.brand], ["車款名稱", car.model], ["國家", car.country],
+      ["車款年份", car.year], ["世代", car.generation], ["車輛版本", car.trim], ["車輛類型", car.bodyType],
+      ["引擎型號", car.engineCode], ["排氣量", car.displacement], ["汽缸數", car.cylinders],
+      ["最大馬力", car.horsepower !== "未確認" ? car.horsepower + " PS" : "未確認"],
+      ["最大扭力", car.torque !== "未確認" ? car.torque + " Nm" : "未確認"],
+      ["0-100 km/h", car.zeroTo100 !== "未確認" ? car.zeroTo100 + " 秒" : "未確認"],
+      ["0-200 km/h", car.zeroTo200 !== "未確認" ? car.zeroTo200 + " 秒" : "未確認"],
+      ["最高時速", car.topSpeed !== "未確認" ? car.topSpeed + " km/h" : "未確認"],
+      ["車重", car.curbWeight !== "未確認" ? car.curbWeight + " kg" : "未確認"],
+      ["馬力重量比", car.pwrWeight ? car.pwrWeight + " PS/噸" : "未確認"],
+      ["變速箱", car.transmission], ["驅動方式", car.drivetrain], ["燃料類型", car.fuelType],
+      ["電池容量", car.batteryCapacity], ["續航力", car.range],
+      ["照片來源", car.imageSource], ["圖片授權", car.imageLicense],
+      ["規格資料來源", car.specSource], ["資料查證日期", car.verifiedDate]
+    ];
+
+    document.getElementById("modalBody").innerHTML = `
       <div class="img-box" style="border-radius:12px; margin-bottom:14px;">
-        <img id="modalImg" alt="${car.name}" />
+        <img id="modalImg" alt="${esc(car.brand)} ${esc(car.model)}" />
       </div>
-      <p style="color:#cbd5e1; font-size:0.92rem;">${car.note}</p>
+      ${car.note ? `<p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:12px;">${esc(car.note)}</p>` : ""}
       <div class="modal-specs">
-        <div class="modal-spec-box"><span>引擎形式</span><strong>${car.engine}</strong></div>
-        <div class="modal-spec-box"><span>最大馬力</span><strong>${car.power} PS</strong></div>
-        <div class="modal-spec-box"><span>最大扭力</span><strong>${car.torque} Nm</strong></div>
-        <div class="modal-spec-box"><span>0-100 km/h 加速</span><strong>${car.accel} 秒</strong></div>
-        <div class="modal-spec-box"><span>最高極速</span><strong>${car.topSpeed} km/h</strong></div>
-        <div class="modal-spec-box"><span>空車重量</span><strong>${car.weight} kg</strong></div>
-        <div class="modal-spec-box"><span>馬力重量比</span><strong>${car.pwrWeight} PS/噸</strong></div>
-        <div class="modal-spec-box"><span>驅動與變速箱</span><strong>${car.driveLabel} / ${car.gearbox}</strong></div>
+        ${fields.map(([k, v]) => `
+          <div class="modal-spec-box">
+            <span>${esc(k)}</span>
+            <strong>${v === "未確認" ? '<span class="unconfirmed">未確認</span>' : esc(v)}</strong>
+          </div>
+        `).join("")}
       </div>
     `;
     applyCarImage(document.getElementById("modalImg"), car);
     document.getElementById("detailModal").classList.remove("hidden");
   };
 
-  document.getElementById("closeModalBtn").addEventListener("click", () => {
-    document.getElementById("detailModal").classList.add("hidden");
-  });
-  document.getElementById("detailModal").addEventListener("click", (e) => {
-    if (e.target.id === "detailModal") e.target.classList.add("hidden");
-  });
-
-  // 頁籤切換
   function switchTab(tabId) {
-    ["gridView", "compareView", "tableView"].forEach(id => {
+    ["gridView", "compareView", "tableView", "brandView", "garageView", "recommendView"].forEach(id => {
       document.getElementById(id).classList.toggle("hidden", id !== tabId);
     });
-    document.querySelectorAll("[data-tab]").forEach(btn => {
+    document.querySelectorAll("#mainTabs [data-tab]").forEach(btn => {
       btn.classList.toggle("btn-active", btn.dataset.tab === tabId);
     });
   }
-  document.querySelectorAll("[data-tab]").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-  document.getElementById("goCompareBtn").addEventListener("click", () => switchTab("compareView"));
 
-  // 綁定篩選與排序事件
-  document.querySelectorAll("#brandChips .chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll("#brandChips .chip").forEach(c => c.classList.remove("active"));
-      chip.classList.add("active");
-      state.brand = chip.dataset.brand;
-      renderGrid();
-    });
-  });
-  document.getElementById("searchInput").addEventListener("input", (e) => {
-    state.search = e.target.value;
+  function renderAll() {
+    renderKPIs();
+    renderGrid();
+    renderCompare();
+    renderFullTable();
+    renderBrandComparison();
+    renderGarage();
+    renderRecommend();
+  }
+
+  document.querySelectorAll("#mainTabs [data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  document.getElementById("goCompareBtn").addEventListener("click", () => switchTab("compareView"));
+  document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("detailModal").classList.add("hidden"));
+  document.getElementById("detailModal").addEventListener("click", (e) => { if (e.target.id === "detailModal") e.target.classList.add("hidden"); });
+
+  document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderGrid(); });
+  document.getElementById("brandFilter").addEventListener("change", e => { state.brand = e.target.value; renderGrid(); });
+  document.getElementById("bodyFilter").addEventListener("change", e => { state.body = e.target.value; renderGrid(); });
+  document.getElementById("driveFilter").addEventListener("change", e => { state.drive = e.target.value; renderGrid(); });
+  document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderGrid(); });
+  document.getElementById("brandSortSelect").addEventListener("change", renderBrandComparison);
+  ["recGoal", "recFuel", "recCountry", "recDrive"].forEach(id => document.getElementById(id).addEventListener("change", renderRecommend));
+
+  document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+    state.country = "ALL"; state.fuel = "ALL"; state.brand = "ALL"; state.body = "ALL"; state.drive = "ALL"; state.search = ""; state.sort = "id";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("brandFilter").value = "ALL";
+    document.getElementById("bodyFilter").value = "ALL";
+    document.getElementById("driveFilter").value = "ALL";
+    document.getElementById("sortSelect").value = "id";
+    buildDynamicFilters();
     renderGrid();
   });
-  document.getElementById("driveFilter").addEventListener("change", (e) => {
-    state.drive = e.target.value;
-    renderGrid();
-  });
-  document.getElementById("sortSelect").addEventListener("change", (e) => {
-    state.sort = e.target.value;
-    renderGrid();
-  });
+
   document.getElementById("resetCompareBtn").addEventListener("click", () => {
     selectedCompare = [];
     renderGrid();
@@ -1008,21 +1290,13 @@
   document.querySelectorAll("#fullTable th[data-sort]").forEach(th => {
     th.addEventListener("click", () => {
       const k = th.dataset.sort;
-      if (state.tableSortKey === k) {
-        state.tableSortAsc = !state.tableSortAsc;
-      } else {
-        state.tableSortKey = k;
-        state.tableSortAsc = k === "id" || k === "accel" || k === "weight";
-      }
+      if (state.tableSortKey === k) state.tableSortAsc = !state.tableSortAsc;
+      else { state.tableSortKey = k; state.tableSortAsc = ["id", "zeroTo100", "curbWeight", "country", "brand"].includes(k); }
       renderFullTable();
     });
   });
 
-  // 初始化
-  renderKPIs();
-  renderGrid();
-  renderCompare();
-  renderFullTable();
+  initData();
 </script>
 </body>
 </html>
